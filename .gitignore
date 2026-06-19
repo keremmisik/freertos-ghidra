@@ -1,0 +1,17 @@
+# Gradle build artifacts
+build/
+dist/
+.gradle/
+*.class
+*.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store
+
+# Test binaries (compiled locally)
+test/bin/

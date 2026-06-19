@@ -1,0 +1,38 @@
+// Builds a Ghidra Extension for a given Ghidra installation.
+//
+// An absolute path to the Ghidra installation dir must be supplied either by:
+//   - setting the GHIDRA_INSTALL_DIR environment variable, OR
+//   - passing -PGHIDRA_INSTALL_DIR=<path> on the gradle command line, OR
+//   - adding GHIDRA_INSTALL_DIR=<path> to ~/.gradle/gradle.properties
+//
+// Build:   gradle -PGHIDRA_INSTALL_DIR=/path/to/ghidra buildExtension
+// Output:  dist/<name>.zip
+
+//----------------------START "DO NOT MODIFY" SECTION-------------------------------
+def ghidraInstallDir
+
+if (System.env.GHIDRA_INSTALL_DIR) {
+    ghidraInstallDir = System.env.GHIDRA_INSTALL_DIR
+}
+else if (project.hasProperty("GHIDRA_INSTALL_DIR")) {
+    ghidraInstallDir = project.getProperty("GHIDRA_INSTALL_DIR")
+}
+
+if (ghidraInstallDir) {
+    apply from: new File(ghidraInstallDir).getCanonicalPath() + "/support/buildExtension.gradle"
+}
+else {
+    throw new GradleException("GHIDRA_INSTALL_DIR is not defined!")
+}
+//----------------------END "DO NOT MODIFY" SECTION-------------------------------
+
+repositories {
+    // Declare dependency repositories here. Not needed if dependencies are
+    // manually dropped into the lib/ directory.
+    // mavenCentral()
+}
+
+dependencies {
+    // Any external dependencies added here are automatically copied to lib/
+    // when this extension is built.
+}
